@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Alphabet Chart — Image Map Demo</title>
+<style>
+  :root{--accent:#0b5ed7;--muted:#6b7280}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:18px;color:#0b1220}
+  .wrap{max-width:900px;margin:0 auto;display:grid;gap:18px}
+  .card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+  .top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  img.letters{width:100%;max-width:760px;height:auto;border-radius:10px;display:block}
+  .info{min-height:120px;display:flex;gap:14px;align-items:center}
+  .example-img{width:160px;height:120px;border-radius:10px;flex:0 0 160px;background:#f6f9ff;display:grid;place-items:center;border:1px solid #eff6ff}
+  .example-text{font-size:20px;font-weight:700}
+  .hint{color:var(--muted);font-size:13px}
+  footer{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+  @media(max-width:560px){.example-img{width:120px;height:96px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card top">
+    <div>
+      <h2 style="margin:0">English Alphabet Chart</h2>
+      <div class="hint">Click any letter to see an example (image + word). Keyboard: use numbers 1–26 to activate A–Z.</div>
+    </div>
+  </div>
+
+  <div class="card" id="mapCard" style="position: relative;">
+    <img id="alphaImg" class="letters" alt="Alphabet grid" usemap="#alphaMap" />
+    <map name="alphaMap" id="alphaMap"></map>
+  </div>
+
+  <div class="card info" id="display">
+    <div class="example-img" id="exampleImg" aria-hidden="false"></div>
+    <div>
+      <div class="example-text" id="exampleWord">Click a letter</div>
+      <div class="hint" id="exampleDesc">Example will appear here.</div>
+    </div>
+  </div>
+
+  <footer>Image-map powered, client-side only — no server required.</footer>
+</div>
+
+<script>
+(() => {
+  const cols = 7, rows = 4;
+  const letters = Array.from({length:26},(_,i)=>String.fromCharCode(65+i));
+  const examples = {
+    A:['Apple','A bright apple'],
+    B:['Ball','A round ball'],
+    C:['Cat','A cute cat'],
+    D:['Dog','A friendly dog'],
+    E:['Elephant','A big elephant'],
+    F:['Fish','A little fish'],
+    G:['Guitar','A musical guitar'],
+    H:['House','A small house'],
+    I:['Ice-cream','A tasty ice-cream'],
+    J:['Juice','A glass of juice'],
+    K:['Kite','A colorful kite'],
+    L:['Lion','A brave lion'],
+    M:['Moon','A shining moon'],
+    N:['Nest','A bird nest'],
+    O:['Orange','A juicy orange'],
+    P:['Parrot','A green parrot'],
+    Q:['Queen','A queen with crown'],
+    R:['Rainbow','A bright rainbow'],
+    S:['Sun','A warm sun'],
+    T:['Tree','A tall tree'],
+    U:['Umbrella','A protective umbrella'],
+    V:['Van','A small van'],
+    W:['Whale','A big whale'],
+    X:['Xylophone','A xylophone instrument'],
+    Y:['Yacht','A sailing yacht'],
+    Z:['Zebra','A striped zebra']
+  };
+
+  function makeGridSVG(width=980,height=560,cols=7,rows=4){
+    const cellW = Math.floor(width/cols), cellH = Math.floor(height/rows);
+    let svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}'>`;
+    svg += `<rect width='100%' height='100%' fill='#f9fbff'/>`;
+    svg += `<style> .letter{font:700 ${Math.min(cellH*0.45,52)}px/1 sans-serif; fill:#07203a }</style>`;
+    for(let r=0, idx=0; r<rows; r++){
+      for(let c=0; c<cols; c++, idx++){
+        const x = c*cellW, y = r*cellH;
+        svg += `<g transform="translate(${x},${y})">`;
+        svg += `<rect x="6" y="6" width="${cellW-12}" height="${cellH-12}" rx="12" fill="#fff" stroke="#e6f0ff"/>`;
+        if(idx<26){
+          const L = String.fromCharCode(65+idx);
+          svg += `<text x="${cellW/2}" y="${cellH/2+cellH*0.06}" text-anchor="middle" class="letter">${L}</text>`;
+          svg += `<text x="${cellW/2}" y="${cellH/2+cellH*0.34}" text-anchor="middle" font-size="${Math.min(14,cellH*0.14)}px" fill="#6b7280">${L}</text>`;
+        }
+        svg += `</g>`;
+      }
+    }
+    svg += `</svg>`;
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+
+  const img = document.getElementById('alphaImg');
+  img.src = makeGridSVG();
+  const map = document.getElementById('alphaMap');
+
+  img.addEventListener('load', ()=> {
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const cellW = Math.floor(w/cols), cellH = Math.floor(h/rows);
+    map.innerHTML = '';
+    letters.forEach((L,i)=>{
+      const r = Math.floor(i/cols), c = i%cols;
+      const x1 = c*cellW, y1 = r*cellH, x2 = x1 + cellW - 1, y2 = y1 + cellH - 1;
+      const area = document.createElement('area');
+      area.shape = 'rect';
+      area.coords = `${x1},${y1},${x2},${y2}`;
+      area.href = '#';
+      area.alt = L;
+      area.title = `${L} — ${examples[L][0]}`;
+      area.dataset.letter = L;
+      area.addEventListener('click', e => {
+        e.preventDefault();
+        showExample(L);
+      });
+      map.appendChild(area);
+    });
+  });
+
+  function svgForExample(letter, word){
+    const w=320,h=220;
+    const bg = '#fff', accent='#0b5ed7', muted='#6b7280';
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox="0 0 ${w} ${h}">
+      <rect width="100%" height="100%" fill="${bg}" rx="12"/>
+      <rect x="18" y="18" width="${w-36}" height="${h-36}" rx="10" fill="#f0f6ff"/>
+      <text x="${w/2}" y="${h*0.45}" font-size="74" font-weight="700" text-anchor="middle" fill="${accent}">${letter}</text>
+      <text x="${w/2}" y="${h*0.8}" font-size="20" text-anchor="middle" fill="${muted}">${word}</text>
+    </svg>`;
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+
+  function showExample(letter){
+    const [word,desc] = examples[letter] || [letter,''];
+    document.getElementById('exampleWord').textContent = `${letter} — ${word}`;
+    document.getElementById('exampleDesc').textContent = desc;
+    document.getElementById('exampleImg').innerHTML = '';
+    const i = new Image();
+    i.alt = `${word}`;
+    i.src = svgForExample(letter, word);
+    i.style.maxWidth = '100%';
+    i.style.maxHeight = '100%';
+    document.getElementById('exampleImg').appendChild(i);
+    flashArea(letter);
+  }
+
+  function flashArea(letter){
+    const areas = Array.from(map.querySelectorAll('area'));
+    const idx = letter.charCodeAt(0) - 65;
+    const rect = areas[idx]?.coords?.split(',').map(Number);
+    if(!rect) return;
+    const [x1,y1,x2,y2] = rect;
+    const overlay = document.createElement('div');
+    overlay.style.position = 'absolute';
+    const container = document.getElementById('mapCard');
+    overlay.style.left = (x1 * (container.offsetWidth/img.naturalWidth)) + 'px';
+    overlay.style.top = (y1 * (container.offsetHeight/img.naturalHeight)) + 'px';
+    overlay.style.width = ((x2-x1) * (container.offsetWidth/img.naturalWidth)) + 'px';
+    overlay.style.height = ((y2-y1) * (container.offsetHeight/img.naturalHeight)) + 'px';
+    overlay.style.borderRadius = '10px';
+    overlay.style.boxShadow = '0 0 0 4px rgba(11,78,215,0.12)';
+    overlay.style.pointerEvents = 'none';
+    container.appendChild(overlay);
+    setTimeout(() => overlay.remove(), 500);
+  }
+
+  window.addEventListener('keydown', e=>{
+    if(e.key>='1' && e.key<='9'){
+      const idx = parseInt(e.key,10)-1;
+      if(idx<26) showExample(String.fromCharCode(65+idx));
+    } else if(e.key.length===1){
+      const ch = e.key.toUpperCase();
+      if(ch>='A'&&ch<='Z') showExample(ch);
+    }
+  });
+})();
+</script>
+</body>
+</html>

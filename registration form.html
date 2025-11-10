@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form Design</title>
+    <style>
+        /* Basic styling for the form container and table */
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .form-container {
+            width: 80%;
+            max-width: 900px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        /* Style for the main header */
+        .form-header {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            padding: 10px 0;
+        }
+        /* Input and Select field styling */
+        input[type="text"], input[type="email"], input[type="tel"], select {
+            width: calc(100% - 10px);
+            padding: 6px;
+            margin: 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        /* Adjust for date input */
+        input[type="date"] {
+            width: 150px; /* Adjust size to fit the dd-mm-yyyy example */
+        }
+        /* Styling for the first column (labels) */
+        .label-col {
+            width: 15%;
+            font-weight: bold;
+            background-color: #eee;
+        }
+        /* Styling for the input columns */
+        .input-col {
+            width: 35%;
+        }
+        /* Special styles for Name/Date/Gender Row for better alignment */
+        .name-input, .date-input, .gender-input, .radio-group {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <p>4. Design Registration form given below</p>
+
+    <div class="form-container">
+        <table>
+            <tbody>
+                <tr>
+                    <td colspan="4" class="form-header">Registration Form</td>
+                </tr>
+
+                <tr>
+                    <td class="label-col">Student Name</td>
+                    <td colspan="3" class="input-col">
+                        <div class="name-input">
+                            <input type="text" placeholder="First Name" style="width: 33%;">
+                            <input type="text" placeholder="Middle Name" style="width: 33%;">
+                            <input type="text" placeholder="Last Name" style="width: 33%;">
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label-col">Father's Name</td>
+                    <td class="input-col"><input type="text" placeholder="Enter your father's Name"></td>
+                    <td class="label-col">Mother's Name</td>
+                    <td class="input-col"><input type="text" placeholder="Enter your Mother's Name"></td>
+                </tr>
+
+                <tr>
+                    <td class="label-col">Date of Birth</td>
+                    <td class="input-col date-input">
+                        <input type="text" placeholder="dd-mm-yyyy" style="width: auto;"> 
+                        <span style="font-size: 1.2em;">🗓</span> </td>
+                    <td class="label-col">Gender</td>
+                    <td class="input-col">
+                        <div class="gender-input">
+                            <input type="radio" id="male" name="gender" value="Male"><label for="male">Male</label>
+                            <input type="radio" id="female" name="gender" value="Female"><label for="female">Female</label>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label-col">Category</td>
+                    <td class="input-col">
+                        <div class="radio-group">
+                            <input type="radio" id="gen" name="category" value="Gen"><label for="gen">Gen</label>
+                            <input type="radio" id="obc" name="category" value="OBC"><label for="obc">OBC</label>
+                            <input type="radio" id="scst" name="category" value="SC/ST"><label for="scst">SC/ST</label>
+                        </div>
+                    </td>
+                    <td class="label-col">Handicapped</td>
+                    <td class="input-col">
+                        <div class="radio-group">
+                            <input type="radio" id="handi_yes" name="handicapped" value="Yes"><label for="handi_yes">Yes</label>
+                            <input type="radio" id="handi_no" name="handicapped" value="No"><label for="handi_no">No</label>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label-col">Ex-Serviceman</td>
+                    <td class="input-col">
+                        <div class="radio-group">
+                            <input type="radio" id="ex_yes" name="ex_serviceman" value="Yes"><label for="ex_yes">Yes</label>
+                            <input type="radio" id="ex_no" name="ex_serviceman" value="No"><label for="ex_no">No</label>
+                        </div>
+                    </td>
+                    <td class="label-col">EWS</td>
+                    <td class="input-col">
+                        <div class="radio-group">
+                            <input type="radio" id="ews_yes" name="ews" value="Yes"><label for="ews_yes">Yes</label>
+                            <input type="radio" id="ews_no" name="ews" value="No"><label for="ews_no">No</label>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label-col">Email ID</td>
+                    <td class="input-col"><input type="email" name="email" id="email"></td>
+                    <td class="label-col">Mobile No.</td>
+                    <td class="input-col"><input type="tel" name="mobile" id="mobile"></td>
+                </tr>
+
+                <tr>
+                    <td class="label-col">State</td>
+                    <td class="input-col">
+                        <select name="state" id="state">
+                            <option>Select any one</option>
+                            <option value="state1">State 1</option>
+                            <option value="state2">State 2</option>
+                        </select>
+                    </td>
+                    <td class="label-col">City</td>
+                    <td class="input-col">
+                        <select name="city" id="city">
+                            <option>Select any one</option>
+                            <option value="city1">City 1</option>
+                            <option value="city2">City 2</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="label-col">Upload Photo</td>
+                    <td class="input-col">
+                        <input type="file" id="photo" name="photo">
+                    </td>
+                    <td class="label-col">Upload Signature</td>
+                    <td class="input-col">
+                        <input type="file" id="signature" name="signature">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td colspan="3" style="text-align: center;">
+                        <input type="submit" value="Submit" style="padding: 8px 30px; margin: 10px 0;">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

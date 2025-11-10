@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Periodic Table</title>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: #f7f9fc;
+  text-align: center;
+  padding: 20px;
+}
+h1{
+  margin-bottom: 20px;
+}
+.table{
+  display: grid;
+  grid-template-columns: repeat(18, 50px);
+  gap: 4px;
+  justify-content: center;
+}
+.element{
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+.metal{ background:#90ee90; }
+.nonmetal{ background:#ffcccb; }
+.noble{ background:#dda0dd; }
+.metalloid{ background:#ffe4b5; }
+.transition{ background:#add8e6; }
+.element:hover{ outline:2px solid #333; }
+
+/* Blank spaces */
+.blank{visibility:hidden;}
+</style>
+</head>
+<body>
+<h1>Periodic Table of Elements</h1>
+<div class="table">
+  <!-- Period 1 -->
+  <div class="element nonmetal"></div>
+  <div class="blank" style="grid-column: 2 / span 16;"></div>
+  <div class="element noble"></div>
+
+  <!-- Period 2 -->
+  <div class="element metal"></div>
+  <div class="element metal"></div>
+  <div class="blank" style="grid-column: 5 / span 10;"></div>
+  <div class="element metalloid"></div>
+  <div class="element nonmetal"></div>
+  <div class="element nonmetal"></div>
+  <div class="element nonmetal"></div>
+  <div class="element nonmetal"></div>
+  <div class="element noble"></div>
+
+  <!-- Period 3 -->
+  <div class="element metal"></div>
+  <div class="element metal"></div>
+  <div class="blank" style="grid-column: 5 / span 10;"></div>
+  <div class="element metalloid"></div>
+  <div class="element metalloid"></div>
+  <div class="element nonmetal"></div>
+  <div class="element nonmetal"></div>
+  <div class="element nonmetal"></div>
+  <div class="element noble"></div>
+
+  <!-- Period 4 -->
+  <div class="element metal"></div>
+  <div class="element metal"></div>
+  <div class="element transition"></div>
+  <div class="element transition"></div>
+  <div class="element transition"></div>
+  <div class="element transition"></div>
+  <div class="element transition"></div>
+  <div class="element transition"></div>
+  <div class="element transition"></div>
+  <div class="element transition"></div>
+  <div class="element transition"></div>
+  <div class="element transition"></div>
+  <div class="element metalloid"></div>
+  <div class="element metalloid"></div>
+  <div class="element metalloid"></div>
+  <div class="element nonmetal"></div>
+  <div class="element nonmetal"></div>
+  <div class="element noble"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertical Align & Sub/Super</title>
+    <!-- Imports Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles to match the image */
+        .table-cell {
+            border: 1px solid red; /* Mimics the red lines in the image */
+            padding: 1rem;
+            height: 150px; /* Set a fixed height to demonstrate alignment */
+            text-align: center; /* Center text horizontally */
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-100 p-4 md:p-8">
+
+    <!-- Main container -->
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-lg">
+
+        <h2 class="text-2xl font-bold mb-4">2. vertically align text with CSS</h2>
+
+        <!-- Table to demonstrate vertical-align -->
+        <div class="mb-8">
+            <table class="w-full border-collapse">
+                <tbody>
+                    <tr>
+                        <!-- Cell 1: Baseline Align -->
+                        <td class="table-cell" style="vertical-align: baseline;">
+                            baseline
+                        </td>
+                        
+                        <!-- Cell 2: Middle Align -->
+                        <td class="table-cell" style="vertical-align: middle;">
+                            middle
+                        </td>
+
+                        <!-- Cell 3: Bottom Align -->
+                        <td class="table-cell" style="vertical-align: bottom;">
+                            bottom
+                        </td>
+
+                        <!-- Cell 4: Text Content (Top Aligned) -->
+                        <td class="table-cell text-left text-sm" style="vertical-align: top;">
+                            The vertical-align CSS property controls how the elements set next to each other. When this property applies to the table cells, then instead of affecting the cell itself, it affects the cell content. This property has multiple valid values: baseline, top, bottom, middle, text-top, text-bottom, sub, super, and length(in px, cm, em, etc.). The sub and super values of this property are generally used for the subscript and superscript of text.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section for Super and Sub values -->
+        <div>
+            <h3 class="text-xl font-bold mb-3">Use of super and sub values</h3>
+            
+            <!-- Super value example -->
+            <p class="text-lg mb-2">
+                Using super value: x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup>
+            </p>
+            
+            <!-- Sub value example -->
+            <p class="text-lg">
+                Chemical formula of Water by using sub value: H<sub>2</sub>O
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VIT Box Rotation</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        .box {
+            width: 150px;
+            height: 150px;
+            background-color: #1e88e5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 36px;
+            color: white;
+            margin-bottom: 20px;
+            transition: transform 1s ease;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .rotate-right {
+            animation: rotateRight 0.5s ease-out;
+        }
+
+        .rotate-left {
+            animation: rotateLeft 0.5s ease-out;
+        }
+
+        .rotate-full {
+            animation: rotateFull 1s linear;
+        }
+
+        @keyframes rotateRight {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(90deg);
+            }
+        }
+
+        @keyframes rotateLeft {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(-90deg);
+            }
+        }
+
+        @keyframes rotateFull {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-left {
+            background-color: #e91e63;
+        }
+
+        .btn-left:hover {
+            background-color: #d81b60;
+        }
+
+        .btn-right {
+            background-color: #2196f3;
+        }
+
+        .btn-right:hover {
+            background-color: #1e88e5;
+        }
+
+        .btn-full {
+            background-color: #4caf50;
+        }
+
+        .btn-full:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="box" id="vitBox">VIT</div>
+    <div class="buttons-container">
+        <button class="btn-left" onclick="rotateBox('left')">← Rotate Left</button>
+        <button class="btn-full" onclick="rotateBox('full')">Rotate 360°</button>
+        <button class="btn-right" onclick="rotateBox('right')">Rotate Right →</button>
+    </div>
+
+    <script>
+        let currentRotation = 0;
+
+        function rotateBox(direction) {
+            const box = document.getElementById('vitBox');
+            // Remove any existing rotation classes
+            box.classList.remove('rotate-left', 'rotate-right', 'rotate-full');
+            // Reset any existing inline transform
+            box.style.transform = rotate(${currentRotation}deg);
+            // Force a reflow to restart the animation
+            void box.offsetWidth;
+            
+            // Add the appropriate rotation class and update current rotation
+            if (direction === 'left') {
+                box.classList.add('rotate-left');
+                currentRotation -= 90;
+            } else if (direction === 'right') {
+                box.classList.add('rotate-right');
+                currentRotation += 90;
+            } else if (direction === 'full') {
+                box.classList.add('rotate-full');
+                currentRotation += 360;
+            }
+            
+            // After animation ends, set the final rotation
+            setTimeout(() => {
+                box.style.transform = rotate(${currentRotation}deg);
+            }, direction === 'full' ? 1000 : 500);
+        }
+    </script>
+</body>
+</html>

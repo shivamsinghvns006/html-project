@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Details</title>
+    <style>
+        body {
+            margin: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .data-item {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>Registration Details</h2>
+    <div id="displayData"></div>
+
+    <script>
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            let displayHtml = '';
+            
+            const fields = ['name', 'email', 'phone', 'age', 'date', 'address'];
+            fields.forEach(field => {
+                const value = urlParams.get(field);
+                if (value) {
+                    displayHtml += `<div class="data-item"><strong>${field.charAt(0).toUpperCase() + field.slice(1)}:</strong> ${value}</div>`;
+                }
+            });
+            
+            document.getElementById('displayData').innerHTML = displayHtml;
+        }
+    </script>
+</body>
+</html>

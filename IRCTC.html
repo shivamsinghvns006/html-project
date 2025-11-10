@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IRCTC — Redesigned</title>
+<style>
+:root{--accent:#0b5ed7;--muted:#6b7280;--bg:#f7fafc;--card:#fff;--radius:12px;--shadow:0 6px 18px rgba(11,78,215,0.08);font-family:Inter,system-ui;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#0f1724;padding:20px}
+.container{max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{width:44px;height:44px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+nav{display:flex;gap:14px}
+nav a{text-decoration:none;color:var(--muted);font-weight:600}
+.cta{background:var(--accent);color:#fff;padding:9px 14px;border-radius:10px}
+.hero{display:grid;gap:18px}
+@media(min-width:900px){.hero{grid-template-columns:48% 52%}}
+.hero-left{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.booking{background:var(--card);padding:14px;border-radius:14px;box-shadow:var(--shadow)}
+.row{display:flex;gap:8px}
+.field{background:#f8fafc;border:1px solid #e6eef8;padding:10px;border-radius:10px;flex:1}
+.field label{font-size:12px;color:var(--muted)}
+.field input,.field select{width:100%;border:0;background:transparent;font-size:15px;outline:none}
+.small{width:120px}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.btn-primary{background:var(--accent);color:#fff;padding:12px;border-radius:10px;border:0;font-weight:700;cursor:pointer;flex:1}
+.btn-ghost{background:transparent;border:1px solid #e6eef8;border-radius:10px;cursor:pointer;padding:10px}
+.suggest-list{position:absolute;left:0;right:0;top:100%;z-index:10;background:#fff;border-radius:10px;margin-top:6px;box-shadow:0 10px 30px rgba(15,23,36,0.08);display:none}
+.suggest-item{padding:10px;cursor:pointer}
+.suggest-item:hover{background:#f1f7ff}
+.train-card{background:var(--card);padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow);margin-top:10px}
+.train-name{font-weight:700}
+.avail{font-weight:700}
+.pill{padding:6px 10px;border-radius:999px;background:#f3f7ff;color:var(--accent);font-weight:700}
+footer{text-align:center;margin-top:28px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div style="display:flex;align-items:center;gap:10px">
+<div class="logo">IR</div><b>IRCTC</b>
+</div>
+<nav><a href="#">Book</a><a href="#">PNR</a><a href="#">Tour</a><a href="#" class="cta">Sign in</a></nav>
+</header>
+
+<main class="hero">
+<section class="hero-left">
+<h1>Book faster. Travel smarter.</h1>
+<p style="color:var(--muted)">Clean, mobile-first booking with predictive search and quick availability.</p>
+</section>
+
+<aside class="booking">
+<form id="form" autocomplete="off">
+<div class="row">
+<div class="field" style="position:relative">
+<label>From</label><input id="from" type="text" placeholder="Station" />
+<div id="fs" class="suggest-list"></div>
+</div>
+<div class="field" style="position:relative">
+<label>To</label><input id="to" type="text" placeholder="Station" />
+<div id="ts" class="suggest-list"></div>
+</div>
+</div>
+<div class="row" style="margin-top:8px">
+<div class="field small"><label>Date</label><input id="date" type="date"></div>
+<div class="field small"><label>Class</label>
+<select id="class"><option>SL</option><option>3A</option><option>2A</option><option>1A</option></select>
+</div>
+<div class="field small"><label>Passengers</label>
+<select id="pax"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+</div>
+</div>
+<div class="btn-row">
+<button type="submit" class="btn-primary">Search</button>
+<button type="button" id="swap" class="btn-ghost">Swap</button>
+</div>
+<div id="msg" style="font-size:12px;color:#b91c1c;margin-top:6px"></div>
+</form>
+</aside>
+</main>
+
+<section id="results"></section>
+<footer>Prototype UI — IRCTC simplified booking</footer>
+</div>
+
+<script>
+const s=[{c:'NDLS',n:'New Delhi'},{c:'BCT',n:'Mumbai Central'},{c:'HWH',n:'Howrah Junction'},{c:'SBC',n:'Bengaluru City'},{c:'MAS',n:'Chennai Central'},{c:'PNBE',n:'Patna Junction'}];
+function suggest(i,l){i.oninput=e=>{const q=i.value.toLowerCase(),m=s.filter(x=>x.c.toLowerCase().includes(q)||x.n.toLowerCase().includes(q)).slice(0,5);if(!q||!m.length){l.style.display='none';return;}l.innerHTML=m.map(a=>`<div class="suggest-item">${a.c} — ${a.n}</div>`).join('');l.style.display='block';};l.onclick=e=>{if(e.target.classList.contains('suggest-item')){i.value=e.target.textContent;l.style.display='none';}}}
+suggest(from,fs);suggest(to,ts);
+swap.onclick=()=>{[from.value,to.value]=[to.value,from.value]};
+form.onsubmit=e=>{
+e.preventDefault();
+if(!from.value||!to.value||!date.value){msg.textContent='Please fill all fields';return;}
+if(from.value===to.value){msg.textContent='Origin and destination same';return;}
+msg.textContent='Searching...';
+setTimeout(()=>{msg.textContent='';render();},500);
+};
+function render(){
+results.innerHTML=`
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+<b>${from.value}</b> → <b>${to.value}</b><span class="pill">3 trains</span>
+</div>
+<div class="train-card"><div><div class="train-name">Rajdhani Express</div><div>07:30 - 13:20</div></div><div><div class="avail">Available 10</div><button class="btn-primary" style="padding:6px 10px">Book</button></div></div>
+<div class="train-card"><div><div class="train-name">Duronto Express</div><div>10:10 - 16:40</div></div><div><div class="avail">WL 5</div><button class="btn-primary" style="padding:6px 10px">Book</button></div></div>
+<div class="train-card"><div><div class="train-name">Shatabdi Express</div><div>15:00 - 19:00</div></div><div><div class="avail">Available 2</div><button class="btn-primary" style="padding:6px 10px">Book</button></div></div>`;
+}
+</script>
+</body>
+</html>

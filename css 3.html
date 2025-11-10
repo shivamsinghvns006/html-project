@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Grid Example</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 1px;
+            background-color: white;
+            padding: 2px;
+            width: 600px;
+            border: 2px solid white;
+        }
+
+        .grid-item {
+            background-color: #e6e6e6;
+            padding: 30px;
+            text-align: center;
+            font-size: 24px;
+            font-family: Times New Roman, serif;
+        }
+
+        /* Last row items */
+        .item-seven {
+            grid-column: 1 / 2;
+        }
+
+        .item-eight {
+            grid-column: 2 / 4;
+            background-color: #cccccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="grid-item">One</div>
+        <div class="grid-item">Two</div>
+        <div class="grid-item">Three</div>
+        <div class="grid-item">Four</div>
+        <div class="grid-item">Five</div>
+        <div class="grid-item">Six</div>
+        <div class="grid-item item-seven">Seven</div>
+        <div class="grid-item item-eight">Eight</div>
+    </div>
+</body>
+</html>

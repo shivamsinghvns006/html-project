@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Display Input on Same Page</title>
+</head>
+<body>
+    <h2>Enter Your Name</h2>
+    <input type="text" id="name" placeholder="Enter your name">
+    <button onclick="document.getElementById('output').innerText = 'Hello, ' + document.getElementById('name').value">
+        Submit
+    </button>
+    <p id="output"></p>
+</body>
+</html>

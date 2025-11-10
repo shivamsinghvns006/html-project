@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <canvas id="flag" width="300" height="200" style="border: 2px solid black;"></canvas>
+    <script>
+        var c = document.getElementById("flag");
+        var ctx = c.getContext("2d");
+        
+        // Saffron stripe
+        ctx.fillStyle = "#FF9933";
+        ctx.fillRect(0, 0, 300, 67);
+        
+        // White stripe
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 67, 300, 67);
+        
+        // Green stripe
+        ctx.fillStyle = "#138808";
+        ctx.fillRect(0, 134, 300, 67);
+        
+        // Blue Chakra
+        ctx.beginPath();
+        ctx.strokeStyle = "#000080";
+        ctx.lineWidth = 1;
+        ctx.arc(150, 100, 20, 0, 2 * Math.PI);
+        ctx.stroke();
+        
+        // 24 spokes
+        for(let i = 0; i < 24; i++) {
+            ctx.beginPath();
+            ctx.moveTo(150, 100);
+            let angle = i * 15 * Math.PI / 180;
+            ctx.lineTo(
+                150 + 20 * Math.cos(angle),
+                100 + 20 * Math.sin(angle)
+            );
+            ctx.stroke();
+        }
+    </script>
+</body>
+</html>

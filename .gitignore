@@ -1,0 +1,25 @@
+# Windows system files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# OneDrive temporary files
+~$*
+~*.tmp
+*.tmp
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Logs and databases
+*.log
+*.sqlite
+
+# Environment files
+.env
+.env.local
+
+# System files
+.DS_Store
+*.bak

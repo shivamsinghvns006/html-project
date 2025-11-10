@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS border-spacing Property</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #333; /* Dark background as in the image */
+            color: #eee;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #f0f0f0; /* Light background for the overall content block */
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 700px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        p.property-declaration {
+            color: #555;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        /* Styling for the table demonstration */
+        .table-demo {
+            background-color: #a0e0a0; /* Light green background for the table area */
+            padding: 20px;
+            border: 2px solid #5a5a5a; /* Outer border of the table demo area */
+            width: fit-content; /* Adjusts width to content */
+            margin: 0 auto; /* Center the table demo */
+            box-sizing: border-box; /* Include padding and border in element's total width and height */
+        }
+
+        .custom-table {
+            border-collapse: separate; /* Crucial for border-spacing to work */
+            border-spacing: 45px; /* The property being demonstrated */
+        }
+
+        .custom-table th,
+        .custom-table td {
+            padding: 10px 15px; /* Padding inside cells */
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            white-space: nowrap; /* Prevent text wrapping */
+        }
+
+        /* Header cell specific styling */
+        .custom-table th {
+            background-color: #ffda47; /* Yellow background */
+            border: 2px solid #ff4747; /* Red border */
+            color: #333;
+            border-radius: 3px;
+        }
+
+        /* Data cell specific styling */
+        .custom-table td {
+            background-color: #87ceeb; /* Light blue background */
+            border: 2px solid #ff00ff; /* Magenta border */
+            color: #333;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <p>4. CSS border-spacing property</p>
+
+    <div class="container">
+        <h1>The border-spacing Property</h1>
+        <p class="property-declaration">border-spacing: 45px;</p>
+
+        <div class="table-demo">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>First_Name</th>
+                        <th>Last_Name</th>
+                        <th>Sports</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Sachin</td>
+                        <td>Tendulkar</td>
+                        <td>Cricketer</td>
+                        <td>92</td>
+                    </tr>
+                    <tr>
+                        <td>Rahul</td>
+                        <td>Dravid</td>
+                        <td>Cricketer</td>
+                        <td>89</td>
+                    </tr>
+                    <tr>
+                        <td>Sam</td>
+                        <td>Mendes</td>
+                        <td>Cricketer</td>
+                        <td>82</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
